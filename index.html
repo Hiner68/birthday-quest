@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Твой особенный день ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#fff1f4,#f9dce6,#fcecf0);
+ color:#704653;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;text-align:center;padding:20px;
+}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{
+ position:absolute;bottom:-40px;
+ color:#e89aaf;opacity:.5;
+ animation:float 9s linear infinite;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+.card{
+ position:relative;z-index:1;
+ width:100%;max-width:480px;
+ padding:42px 25px;
+ background:#fffaf9eF;
+ border:1px solid #fff;
+ border-radius:28px;
+ box-shadow:0 15px 55px #b9788b25;
+}
+.heart-icon{font-size:48px;margin-bottom:12px}
+h1{font-size:36px;font-weight:normal;margin:8px 0 15px}
+p{font-size:17px;line-height:1.7;color:#956d79}
+button{
+ margin-top:22px;padding:16px 35px;
+ border:0;border-radius:40px;
+ background:#cf8299;color:white;
+ font-size:16px;cursor:pointer;
+ box-shadow:0 6px 18px #cf829955;
+ transition:.2s;
+}
+button:hover{transform:scale(1.04)}
+.small{font-size:13px;margin-top:25px;opacity:.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<main class="card" id="welcome">
+ <div class="heart-icon">♡</div>
+ <h1>С днём рождения,<br>моя любимая!</h1>
+ <p>
+   Сегодня всё немного необычно.<br>
+   Я приготовил для тебя кое-что особенное.
+ </p>
+ <p>
+   Тебя ждут маленькие загадки,<br>
+   приятные сюрпризы и подарки.
+ </p>
+ <button onclick="startQuest()">Начать наше приключение ❤️</button>
+ <div class="small">С любовью, для самой особенной девушки</div>
+</main>
+
+<main class="card hidden" id="next">
+ <div class="heart-icon">💌</div>
+ <h1>Ну что, готова?</h1>
+ <p>
+   Тогда приготовься немного подумать.
+   Каждый правильный ответ будет приближать
+   тебя к сюрпризам!
+ </p>
+ <button onclick="alert('Скоро здесь появится первый вопрос ❤️')">
+   Я готова!
+ </button>
+</main>
+
+<script>
+function startQuest(){
+ document.getElementById('welcome').classList.add('hidden');
+ document.getElementById('next').classList.remove('hidden');
+}
+const hearts=document.getElementById('hearts');
+for(let i=0;i<22;i++){
+ const h=document.createElement('span');
+ h.className='heart';
+ h.textContent='♥';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDelay=Math.random()*9+'s';
+ h.style.fontSize=(14+Math.random()*22)+'px';
+ h.style.animationDuration=(7+Math.random()*7)+'s';
+ hearts.appendChild(h);
+}
+</script>
+</body>
+</html>
