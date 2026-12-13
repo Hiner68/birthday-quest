@@ -2,298 +2,777 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Для самой любимой ❤️</title>
-<style>
-:root{
- --pink:#d77e9c;
- --dark:#704653;
- --light:#fff8fa;
-}
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- font-family:Georgia,serif;color:var(--dark);
- background:#f9e4eb;
- display:flex;align-items:center;justify-content:center;
- padding:20px;overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:-18px;
- background:
- linear-gradient(#f9e5edb8,#fff0f5cc),
- url("https://raw.githubusercontent.com/Hiner68/birthday-quest/main/5422471502436704504.jpg")
- center/cover no-repeat;
- filter:blur(9px);z-index:-2;
-}
-body:after{
- content:"";position:fixed;inset:0;
- background:#fff0f42b;z-index:-1;
-}
-#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.heart{
- position:absolute;bottom:-40px;color:#dc91a9;
- animation:float 10s linear infinite;opacity:.65;
-}
-@keyframes float{
- to{transform:translateY(-110vh) rotate(35deg);opacity:0}
-}
-.card{
- width:100%;max-width:510px;
- padding:35px 25px;
- border:1px solid #ffffffbd;
- border-radius:27px;
- background:#fffaf2ed;
- box-shadow:0 15px 55px #8754692c;
- text-align:center;
- animation:appear .5s ease;
-}
-@keyframes appear{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
-.hidden{display:none!important}
-.icon{font-size:45px;margin-bottom:12px}
-h1{font-size:clamp(28px,7vw,37px);font-weight:normal;margin:8px 0 16px}
-h2{font-size:24px;font-weight:normal}
-p{font-size:17px;line-height:1.65;color:#956d7b}
-input{
- width:100%;padding:16px;border:1px solid #e8c2ce;
- border-radius:14px;background:white;font-size:16px;
- outline:none;color:#704653;margin-top:12px;
-}
-input:focus{border-color:var(--pink)}
-button{
- padding:15px 25px;border:0;border-radius:30px;
- background:var(--pink);color:white;font-size:16px;
- cursor:pointer;margin-top:16px;
- box-shadow:0 5px 16px #cf829955;
- transition:.2s;
-}
-button:hover{transform:translateY(-2px)}
-button.secondary{background:#e8c4d0;color:#754858}
-.buttons{display:flex;flex-direction:column;gap:4px}
-.hint{font-size:14px;color:#ad8491;margin-top:15px}
-.progress{
- height:5px;background:#f0dce3;border-radius:10px;
- overflow:hidden;margin:0 0 22px;
-}
-.progress span{display:block;height:100%;background:#d77e9c;width:0;transition:.3s}
-.video{
- width:100%;aspect-ratio:16/9;border:0;
- border-radius:15px;background:#f4e3e9;margin-top:12px;
-}
-.feedback{min-height:24px;font-size:14px;color:#b66c86;margin-top:10px}
-footer{font-size:12px;color:#b38d99;margin-top:22px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9dce8">
+  <title>С днём рождения, любимая ❤️</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #e98bad;
+      --dark-pink: #c85d83;
+      --light-pink: #fff0f5;
+      --text: #633d4d;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(255,235,243,.72), rgba(255,235,243,.82)),
+        url("https://raw.githubusercontent.com/Hiner68/birthday-quest/main/5422471502436704504.jpg")
+        center / cover fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(222, 113, 151, .35);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0); opacity: 0; }
+      15% { opacity: 1; }
+      to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 580px;
+      background: rgba(255,255,255,.89);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      padding: 30px 27px;
+      text-align: center;
+      box-shadow: 0 15px 60px rgba(153,74,105,.18);
+      animation: appear .7s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .content-animate {
+      animation: contentIn .55s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes contentIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-heart {
+      font-size: 42px;
+      margin-bottom: 12px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.16); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+    }
+
+    h1 {
+      font-size: clamp(27px, 6vw, 37px);
+      color: var(--dark-pink);
+      margin-bottom: 17px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(23px, 5vw, 29px);
+      color: var(--dark-pink);
+      margin-bottom: 17px;
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.65;
+      margin-bottom: 17px;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 18px;
+      min-height: 34px;
+    }
+
+    .back-button {
+      width: auto;
+      margin: 0;
+      padding: 8px 14px;
+      border-radius: 30px;
+      background: #f8e5ed;
+      color: #a65373;
+      box-shadow: none;
+      font-size: 14px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #9c7181;
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      height: 7px;
+      background: #f5dce6;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e98bad, #c85d83);
+      border-radius: 20px;
+      transition: width .6s ease;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 17px;
+      margin: 8px 0 16px;
+      border: 1px solid #edc5d5;
+      border-radius: 15px;
+      outline: none;
+      background: rgba(255,255,255,.9);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      transition: .2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(233,139,173,.15);
+    }
+
+    textarea { resize: vertical; min-height: 100px; }
+
+    button {
+      display: inline-block;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #ed9cba, #d86f97);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(200,93,131,.2);
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(200,93,131,.28);
+      filter: brightness(1.03);
+    }
+
+    button:active { transform: scale(.98); }
+
+    .hint {
+      padding: 17px;
+      margin: 15px 0;
+      border-radius: 15px;
+      background: #fff0f5;
+      font-size: 16px;
+      line-height: 1.7;
+      border: 1px solid #f5d6e2;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+      margin: 18px auto;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #f5dce6;
+      box-shadow: 0 8px 25px rgba(100,50,70,.12);
+    }
+
+    .video-frame.landscape {
+      aspect-ratio: 16 / 9;
+      max-height: none;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .small {
+      font-size: 13px;
+      opacity: .7;
+      margin-top: 15px;
+    }
+
+    .error {
+      color: #bd4d70;
+      font-size: 14px;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+
+    .final-screen {
+      padding-top: 5px;
+    }
+
+    .final-heart {
+      font-size: 75px;
+      margin: 10px 0 20px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    .letter {
+      text-align: left;
+      white-space: pre-line;
+      font-size: 17px;
+      line-height: 1.85;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff5f8, #fff);
+      border: 1px solid #f3d7e2;
+      box-shadow: 0 5px 20px rgba(180,100,130,.08);
+      margin: 18px 0;
+    }
+
+    .signature {
+      text-align: center;
+      color: var(--dark-pink);
+      font-size: 20px;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    .final-footer {
+      color: #bd6b8b;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+        background-attachment: scroll;
+      }
+
+      .container {
+        padding: 24px 18px;
+        border-radius: 23px;
+      }
+
+      p { font-size: 16px; }
+      button { font-size: 16px; }
+      .letter { font-size: 16px; padding: 17px; }
+    }
+  </style>
 </head>
+
 <body>
-<div id="hearts"></div>
+  <div class="hearts" id="hearts"></div>
+  <canvas id="confettiCanvas"></canvas>
 
-<main class="card" id="app">
- <div class="icon">♡</div>
- <h1>С днём рождения,<br>моя любимая!</h1>
- <p>Сегодня тебя ждёт маленькое приключение.</p>
- <p>Я приготовил кое-что особенное. Будут загадки, сюрпризы и подарки. ❤️</p>
- <button onclick="go(1)">Начать приключение ❤️</button>
- <footer>Создано с любовью специально для тебя</footer>
-</main>
+  <main class="container">
+    <div class="top-heart">♡</div>
 
-<script>
-const VIDEO_1 = ""; // Сюда вставим первую ссылку YouTube
-const VIDEO_2 = ""; // Сюда вставим вторую ссылку YouTube
+    <div class="navigation" id="navigation" style="display:none">
+      <button class="back-button" onclick="goBack()">← Назад</button>
+    </div>
 
-// Позже заменим эти подсказки на реальные места подарков.
-const GIFT_1 = "Первый сюрприз уже ждёт тебя. Найди его там, где я спрятал для тебя подарок ❤️";
-const GIFT_2 = "А теперь самое главное. Твой последний сюрприз находится в особенном месте... ❤️";
+    <div class="progress-wrap" id="progressWrap" style="display:none">
+      <div class="progress-info">
+        <span>Наш маленький квест</span>
+        <span id="progressText">0 из 10</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
 
-let stage = Number(localStorage.getItem("birthdayStage") || 0);
-const app = document.getElementById("app");
+    <div id="content"></div>
+  </main>
 
-function save(){
- localStorage.setItem("birthdayStage",stage);
-}
-function go(n){
- stage=n;save();render();
-}
-function progress(){
- return `<div class="progress"><span style="width:${Math.min(stage/10*100,100)}%"></span></div>`;
-}
-function frame(icon,title,content){
- app.innerHTML=`
- <div class="icon">${icon}</div>
- ${progress()}
- <h1>${title}</h1>
- ${content}
- `;
-}
-function nextButton(label="Продолжить ❤️",n=stage+1){
- return `<button onclick="go(${n})">${label}</button>`;
-}
-function render(){
- switch(stage){
- case 0:
- frame("♡","С днём рождения,<br>моя любимая!",
- `<p>Сегодня тебя ждёт маленькое приключение.</p>
- <p>Я приготовил кое-что особенное. Будут загадки, сюрпризы и подарки. ❤️</p>
- ${nextButton("Начать приключение ❤️",1)}`);
- break;
+  <script>
+    // ==================================
+    // НАСТРОЙКИ
+    // ==================================
 
- case 1:
- frame("💌","У нас есть секрет...",
- `<p>Начнём с нашей маленькой тайны.</p>
- <p><b>Что я всегда говорю, когда ты...?</b></p>
- <input id="answer" placeholder="Напиши свой ответ...">
- <p class="hint">Вспомни нашу особенную шутку 😉</p>
- <button onclick="go(2)">Ответить ❤️</button>`);
- break;
+    const VIDEO_1 = "https://youtube.com/shorts/ZD3Hhf-fkgM";
+    const VIDEO_2 = "https://youtu.be/ahsICLLy0eM";
 
- case 2:
- frame("🥰","Вот это наша атмосфера!",
- `<p>Какой бы ответ ты ни написала, я всё равно знаю, что ты улыбнулась.</p>
- <p>А теперь для тебя кое-что приготовили самые близкие люди...</p>
- ${videoBlock(VIDEO_1)}
- ${nextButton("Я посмотрела ❤️",3)}`);
- break;
+    // Позже заменим на персональные загадки.
+    const GIFT_1 = "Первый сюрприз уже ждёт тебя! ❤️\n\nНайди его там, где обычно ...";
 
- case 3:
- frame("🎁","Первый сюрприз!",
- `<p>${GIFT_1}</p>
- <p>Ищи свой первый подарок! ❤️</p>
- ${nextButton("Нашла! Продолжаем",4)}`);
- break;
+    const GIFT_2 = "А теперь самое интересное...\n\nТвой главный подарок спрятан там, где ...";
 
- case 4:
- frame("✨","Немного помечтаем",
- `<p><b>Что бы ты хотела получить на свой день рождения?</b></p>
- <input id="answer" placeholder="Напиши своё желание...">
- <p class="hint">Напиши один из своих вариантов 😉</p>
- <button onclick="checkWish()">Ответить ❤️</button>
- <div class="feedback" id="feedback"></div>`);
- break;
+    const LETTER = `Моя любимая жена, девушка и моё самое красивое и милое солнышко!
 
- case 5:
- frame("🏡","Проверим твою внимательность",
- `<p><b>На каком этаже мы сейчас находимся?</b></p>
- <input id="answer" placeholder="Номер этажа">
- <button onclick="checkFloor()">Ответить ❤️</button>
- <div class="feedback" id="feedback"></div>`);
- break;
+Я хочу сказать тебе, что ты у меня самая лучшая. Я надеюсь, ты сейчас весёлая, читаешь эти слова и плачешь от радости. Возможно, всё не так сейчас, как я это планировал. Очень тяжело всех связать с тобой.
 
- case 6:
- frame("🌍","Маленькая мечта",
- `<p><b>Если бы мы могли прямо сейчас отправиться вдвоём в любое место, куда бы ты хотела?</b></p>
- <input id="answer" placeholder="Напиши место своей мечты...">
- <button onclick="go(7)">Мой ответ ❤️</button>`);
- break;
+Я хочу, чтобы наша семья развивалась только в правильном русле, чтобы наши ссоры заканчивались быстрее, чем закипает чайник для твоего кофе.
 
- case 7:
- frame("😂","А вот это очень важный вопрос!",
- `<p><b>Как думаешь, кто из нас двоих больше любит другого?</b></p>
- <input id="answer" placeholder="Подумай хорошенько...">
- <button onclick="checkLove()">Ответить ❤️</button>
- <div class="feedback" id="feedback"></div>`);
- break;
+Я очень люблю тебя и хочу, чтобы ты всегда была радостной, здоровой и счастливой.
 
- case 8:
- frame("💗","У тебя всё получается!",
- `<p>Ну конечно, правильный ответ — обои! 😂</p>
- <p>Но впереди ещё кое-что особенное. Давай посмотрим!</p>
- ${videoBlock(VIDEO_2)}
- ${nextButton("Посмотрела ❤️",9)}`);
- break;
+В жизни всегда бывают недопонимания и разочарования, но ведь для этого и создаются пары и семьи — чтобы вместе проходить сложные и лёгкие варианты. Мы самые сильные существа на этой планете!
 
- case 9:
- frame("🎀","Последний сюрприз",
- `<p>${GIFT_2}</p>
- <p>Найди свой главный подарок!</p>
- ${nextButton("Я нашла его!",10)}`);
- break;
+Конечно, я хотел подарить тебе Айфон, но я понимаю, что он не так важен, как текущий подарок. :)`;
 
- case 10:
- frame("❤️","И самое главное...",
- `<p>Я хочу, чтобы ты всегда улыбалась, чувствовала себя любимой и знала, насколько ты дорога мне.</p>
- <p>Спасибо, что ты есть в моей жизни.</p>
- <h2>Я тебя очень люблю! ❤️</h2>
- <p>С днём рождения, моя королева! 👑</p>
- <button onclick="restart()">Пройти квест ещё раз</button>`);
- break;
- }
-}
-function videoBlock(url){
- if(!url){
- return `<div class="hint">🎬 Здесь появится наше видео. Ссылку добавим чуть позже.</div>`;
- }
- let id="";
- try{
- const u=new URL(url);
- id=u.hostname.includes("youtu.be")
- ?u.pathname.slice(1)
- :u.searchParams.get("v") || u.pathname.split("/").pop();
- }catch(e){}
- return id
- ?`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" allowfullscreen></iframe>`
- :`<p>Проверь ссылку на видео.</p>`;
-}
-function normalize(s){
- return s.toLowerCase().replace(/ё/g,"е")
- .replace(/[^а-яa-z0-9]/g,"");
-}
-function distance(a,b){
- const d=Array.from({length:b.length+1},(_,i)=>[i]);
- for(let j=0;j<=a.length;j++)d[0][j]=j;
- for(let i=1;i<=b.length;i++){
- for(let j=1;j<=a.length;j++){
- d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,
- d[i-1][j-1]+(b[i-1]===a[j-1]?0:1));
- }}
- return d[b.length][a.length];
-}
-function checkWish(){
- const v=normalize(document.getElementById("answer").value);
- if(!v){document.getElementById("feedback").textContent="Напиши своё желание ❤️";return;}
- const choices=["кофемашина","пылесос","айфон","машина","часы"];
- const ok=choices.some(w=>v===w || (Math.min(v.length,w.length)>=5 && distance(v,w)<=Math.max(1,Math.floor(w.length*.22))));
- if(ok){
- go(5);
- }else{
- document.getElementById("feedback").textContent="Попробуй ещё раз, любимая ❤️";
- }
-}
-function checkFloor(){
- const v=normalize(document.getElementById("answer").value);
- if(v==="2" || v==="второй" || v==="втором"){
- go(6);
- }else{
- document.getElementById("feedback").textContent="Не-а, попробуй ещё раз 😉";
- }
-}
-function checkLove(){
- const v=normalize(document.getElementById("answer").value);
- if(v==="обои" || v.includes("обои")){
- go(8);
- }else{
- document.getElementById("feedback").textContent="Ха-ха, вспомни наш секретный ответ 😂";
- }
-}
-function restart(){
- if(confirm("Начать квест сначала?")){
- localStorage.removeItem("birthdayStage");
- stage=0;render();
- }
-}
-const hearts=document.getElementById("hearts");
-for(let i=0;i<24;i++){
- const h=document.createElement("span");
- h.className="heart";h.textContent="♥";
- h.style.left=Math.random()*100+"%";
- h.style.animationDelay=Math.random()*10+"s";
- h.style.fontSize=(13+Math.random()*22)+"px";
- h.style.animationDuration=(8+Math.random()*8)+"s";
- hearts.appendChild(h);
-}
-render();
-</script>
+    const STORAGE_KEY = "birthdayQuestStageV2";
+    let stage = Number(localStorage.getItem(STORAGE_KEY) || 0);
+
+    const content = document.getElementById("content");
+
+    // ==================================
+    // ПЛАВАЮЩИЕ СЕРДЕЧКИ
+    // ==================================
+
+    function createHearts() {
+      const area = document.getElementById("hearts");
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = Math.random() > .5 ? "♥" : "♡";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = (14 + Math.random() * 22) + "px";
+        heart.style.animationDuration = (9 + Math.random() * 12) + "s";
+        heart.style.animationDelay = (-Math.random() * 15) + "s";
+        area.appendChild(heart);
+      }
+    }
+
+    // ==================================
+    // КОНФЕТТИ
+    // ==================================
+
+    let confettiAnimation = null;
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+
+      const colors = [
+        "#f28db1", "#ffd166", "#ff8fab",
+        "#cdb4db", "#a8dadc", "#ffffff"
+      ];
+
+      const pieces = [];
+
+      for (let i = 0; i < 170; i++) {
+        pieces.push({
+          x: Math.random() * window.innerWidth,
+          y: -Math.random() * window.innerHeight,
+          size: 5 + Math.random() * 7,
+          speed: 2 + Math.random() * 5,
+          drift: (Math.random() - .5) * 3,
+          rotation: Math.random() * 360,
+          spin: (Math.random() - .5) * 10,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      if (confettiAnimation) cancelAnimationFrame(confettiAnimation);
+
+      const start = performance.now();
+
+      function animate(now) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        pieces.forEach(piece => {
+          piece.x += piece.drift;
+          piece.y += piece.speed;
+          piece.rotation += piece.spin;
+
+          ctx.save();
+          ctx.translate(piece.x, piece.y);
+          ctx.rotate(piece.rotation * Math.PI / 180);
+          ctx.fillStyle = piece.color;
+          ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * .65);
+          ctx.restore();
+        });
+
+        if (now - start < 5500) {
+          confettiAnimation = requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          confettiAnimation = null;
+        }
+      }
+
+      confettiAnimation = requestAnimationFrame(animate);
+    }
+
+    // ==================================
+    // ПЕРЕХОДЫ И ПРОГРЕСС
+    // ==================================
+
+    function go(nextStage) {
+      stage = nextStage;
+      localStorage.setItem(STORAGE_KEY, stage);
+      render();
+
+      if ([3, 9, 10].includes(stage)) {
+        setTimeout(launchConfetti, 250);
+      }
+    }
+
+    function goBack() {
+      if (stage > 0) {
+        go(stage - 1);
+      }
+    }
+
+    function updateProgress() {
+      const wrap = document.getElementById("progressWrap");
+      const bar = document.getElementById("progressBar");
+      const text = document.getElementById("progressText");
+      const navigation = document.getElementById("navigation");
+
+      wrap.style.display = stage === 0 ? "none" : "block";
+      navigation.style.display = stage === 0 ? "none" : "flex";
+
+      bar.style.width = Math.min(stage, 10) * 10 + "%";
+      text.textContent = Math.min(stage, 10) + " из 10";
+    }
+
+    // ==================================
+    // ПРОВЕРКА ОТВЕТОВ
+    // ==================================
+
+    function normalize(value) {
+      return value
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[^а-яa-z0-9]/g, "");
+    }
+
+    function levenshtein(a, b) {
+      const matrix = [];
+
+      for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          matrix[i][j] = b[i - 1] === a[j - 1]
+            ? matrix[i - 1][j - 1]
+            : Math.min(
+                matrix[i - 1][j - 1] + 1,
+                matrix[i][j - 1] + 1,
+                matrix[i - 1][j] + 1
+              );
+        }
+      }
+
+      return matrix[b.length][a.length];
+    }
+
+    function isCloseAnswer(input, answers) {
+      const value = normalize(input);
+      if (!value) return false;
+
+      return answers.some(answer => {
+        const target = normalize(answer);
+        const distance = levenshtein(value, target);
+
+        return value === target ||
+          distance <= Math.max(1, Math.floor(target.length * .2));
+      });
+    }
+
+    function showError(message) {
+      const error = document.getElementById("error");
+      if (error) error.textContent = message;
+    }
+
+    function videoBlock(url, landscape = false) {
+      let videoId = "";
+
+      try {
+        const parsed = new URL(url);
+
+        if (parsed.hostname.includes("youtu.be")) {
+          videoId = parsed.pathname.slice(1);
+        } else if (parsed.pathname.includes("/shorts/")) {
+          videoId = parsed.pathname.split("/shorts/")[1].split("/")[0];
+        } else {
+          videoId = parsed.searchParams.get("v") || "";
+        }
+      } catch (e) {}
+
+      if (!videoId) {
+        return `<p>Не удалось загрузить видео.</p>
+          <a href="${url}" target="_blank" rel="noopener">Открыть видео</a>`;
+      }
+
+      return `
+        <div class="video-frame ${landscape ? "landscape" : ""}">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${videoId}"
+            title="Видео-поздравление"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>`;
+    }
+
+    // ==================================
+    // ОТРИСОВКА ЭТАПОВ
+    // ==================================
+
+    function render() {
+      updateProgress();
+
+      let html = "";
+
+      switch (stage) {
+
+        case 0:
+          html = `
+            <h1>С днём рождения, моя любимая! ❤️</h1>
+            <p>Сегодня твой особенный день, и я приготовил для тебя кое-что необычное.</p>
+            <p>Это маленькое путешествие, в котором тебя ждут вопросы, воспоминания и, конечно же, подарки.</p>
+            <p>Ну что, готова? 🥰</p>
+            <button onclick="go(1)">Начать наше приключение ❤️</button>
+          `;
+          break;
+
+        case 1:
+          html = `
+            <h2>Первое испытание 💌</h2>
+            <p>Что я всегда говорю, когда ты делаешь что-то не так?</p>
+            <input id="answer" placeholder="Введи свой ответ...">
+            <button onclick="go(2)">Ответить ❤️</button>
+            <p class="small">Не переживай, здесь нет неправильных ответов.</p>
+          `;
+          break;
+
+        case 2:
+          html = `
+            <h2>Немного наших воспоминаний ❤️</h2>
+            <p>Прежде чем продолжить, давай вспомним кое-что приятное.</p>
+            ${videoBlock(VIDEO_1)}
+            <button onclick="go(3)">Продолжить ❤️</button>
+          `;
+          break;
+
+        case 3:
+          html = `
+            <h2>Первый сюрприз! 🎁</h2>
+            <p>Кажется, для тебя кое-что приготовлено...</p>
+            <div class="hint">${GIFT_1.replace(/\n/g, "<br>")}</div>
+            <p>Отправляйся на поиски! ❤️</p>
+            <button onclick="go(4)">Я нашла! Продолжаем</button>
+          `;
+          break;
+
+        case 4:
+          html = `
+            <h2>А теперь вопросик 😏</h2>
+            <p>Как думаешь, что ты хотела получить на день рождения?</p>
+            <input id="answer" placeholder="Твой ответ...">
+            <p class="error" id="error"></p>
+            <button onclick="checkGiftAnswer()">Ответить</button>
+          `;
+          break;
+
+        case 5:
+          html = `
+            <h2>Следующий вопрос 🏠</h2>
+            <p>На каком этаже мы сейчас находимся?</p>
+            <input id="answer" placeholder="Напиши ответ...">
+            <p class="error" id="error"></p>
+            <button onclick="checkFloor()">Ответить ❤️</button>
+          `;
+          break;
+
+        case 6:
+          html = `
+            <h2>Помечтаем? ✨</h2>
+            <p>Если бы мы могли прямо сейчас отправиться вдвоём в любое место, куда бы ты хотела?</p>
+            <textarea id="answer" placeholder="Расскажи мне..."></textarea>
+            <button onclick="go(7)">Я рассказала ❤️</button>
+          `;
+          break;
+
+        case 7:
+          html = `
+            <h2>Очень важный вопрос ❤️</h2>
+            <p>Как думаешь, кто из нас двоих больше любит другого?</p>
+            <input id="answer" placeholder="Твой ответ...">
+            <p class="error" id="error"></p>
+            <button onclick="checkLoveAnswer()">Ответить</button>
+          `;
+          break;
+
+        case 8:
+          html = `
+            <h2>И ещё кое-что для тебя... 🥹</h2>
+            <p>Есть люди, которым тоже очень хочется тебя поздравить. Обязательно посмотри это видео до конца!</p>
+            ${videoBlock(VIDEO_2, true)}
+            <button onclick="go(9)">Продолжить ❤️</button>
+          `;
+          break;
+
+        case 9:
+          html = `
+            <h2>Самое главное впереди! 🎀</h2>
+            <p>Ты прошла почти весь наш квест!</p>
+            <div class="hint">${GIFT_2.replace(/\n/g, "<br>")}</div>
+            <p>Ну что, отправляйся за главным сюрпризом! ❤️</p>
+            <button onclick="go(10)">За моим подарком! 🎁</button>
+          `;
+          break;
+
+        case 10:
+          html = `
+            <div class="final-screen content-animate">
+              <h1>С днём рождения, солнышко! ❤️</h1>
+              <div class="final-heart">💗</div>
+              <p>А теперь самое главное. Прочитай, пожалуйста, до конца...</p>
+
+              <div class="letter">${LETTER}</div>
+
+              <div class="signature">Я очень сильно тебя люблю! ❤️</div>
+              <div class="final-footer">Ты — моё самое большое счастье. ♡</div>
+
+              <button onclick="launchConfetti()">Ещё немного волшебства ✨</button>
+              <button class="back-button" onclick="restartQuest()">Пройти квест сначала</button>
+            </div>
+          `;
+          break;
+
+        default:
+          stage = 0;
+          localStorage.setItem(STORAGE_KEY, stage);
+          render();
+          return;
+      }
+
+      content.innerHTML = `<div class="content-animate">${html}</div>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================================
+    // ПРОВЕРКИ ОТВЕТОВ
+    // ==================================
+
+    function checkGiftAnswer() {
+      const value = document.getElementById("answer").value;
+
+      const accepted = [
+        "кофемашина",
+        "кофе машина",
+        "пылесос",
+        "айфон",
+        "iphone",
+        "машина",
+        "часы"
+      ];
+
+      if (isCloseAnswer(value, accepted)) {
+        go(5);
+      } else {
+        showError("Подумай ещё немного, любимая ❤️");
+      }
+    }
+
+    function checkFloor() {
+      const value = normalize(document.getElementById("answer").value);
+
+      const accepted = [
+        "2", "второй", "втором", "вторая", "второмэтаже"
+      ];
+
+      if (accepted.includes(value)) {
+        go(6);
+      } else {
+        showError("Кажется, ты немного ошиблась 😉");
+      }
+    }
+
+    function checkLoveAnswer() {
+      const value = normalize(document.getElementById("answer").value);
+
+      if (value === "обои" || value === "оба") {
+        go(8);
+      } else {
+        showError("Хмм... А может, ответ немного другой? Подумай ещё ❤️");
+      }
+    }
+
+    // ==================================
+    // ПЕРЕЗАПУСК
+    // ==================================
+
+    function restartQuest() {
+      localStorage.removeItem(STORAGE_KEY);
+      stage = 0;
+      render();
+    }
+
+    createHearts();
+    render();
+
+    // Если пользователь открыл уже пройденный финал,
+    // снова показываем праздничное конфетти.
+    if (stage === 10) {
+      setTimeout(launchConfetti, 500);
+    }
+  </script>
 </body>
 </html>
