@@ -347,7 +347,7 @@
     // НАСТРОЙКИ
     // ==================================
 
-    const VIDEO_1 = "https://youtube.com/shorts/ZD3Hhf-fkgM";
+    const VIDEO_1 = "https://raw.githubusercontent.com/Hiner68/birthday-quest/main/IMG_6999.MP4";
     const VIDEO_2 = "https://youtu.be/ahsICLLy0eM";
 
     // Позже заменим на персональные загадки.
@@ -547,36 +547,52 @@
       if (error) error.textContent = message;
     }
 
-    function videoBlock(url, landscape = false) {
-      let videoId = "";
+function videoBlock(url, landscape = false) {
+  // Локальное видео из GitHub
+  if (url.endsWith(".MP4") || url.endsWith(".mp4")) {
+    return `
+      <div class="video-frame ${landscape ? "landscape" : ""}">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          style="width:100%;height:100%;object-fit:contain;background:#000;border-radius:18px;"
+        >
+          <source src="${url}" type="video/mp4">
+          Твой браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>`;
+  }
 
-      try {
-        const parsed = new URL(url);
+  // YouTube
+  let videoId = "";
 
-        if (parsed.hostname.includes("youtu.be")) {
-          videoId = parsed.pathname.slice(1);
-        } else if (parsed.pathname.includes("/shorts/")) {
-          videoId = parsed.pathname.split("/shorts/")[1].split("/")[0];
-        } else {
-          videoId = parsed.searchParams.get("v") || "";
-        }
-      } catch (e) {}
+  try {
+    const parsed = new URL(url);
 
-      if (!videoId) {
-        return `<p>Не удалось загрузить видео.</p>
-          <a href="${url}" target="_blank" rel="noopener">Открыть видео</a>`;
-      }
-
-      return `
-        <div class="video-frame ${landscape ? "landscape" : ""}">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/${videoId}"
-            title="Видео-поздравление"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </div>`;
+    if (parsed.hostname.includes("youtu.be")) {
+      videoId = parsed.pathname.slice(1);
+    } else if (parsed.pathname.includes("/shorts/")) {
+      videoId = parsed.pathname.split("/shorts/")[1].split("/")[0];
+    } else {
+      videoId = parsed.searchParams.get("v") || "";
     }
+  } catch (e) {}
+
+  if (!videoId) {
+    return `<p>Не удалось загрузить видео.</p>`;
+  }
+
+  return `
+    <div class="video-frame ${landscape ? "landscape" : ""}">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/${videoId}"
+        title="Видео-поздравление"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>`;
+}
 
     // ==================================
     // ОТРИСОВКА ЭТАПОВ
